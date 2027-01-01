@@ -1,5 +1,5 @@
-const CACHE_NAME = 'challenger-2d20-v2';
-const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './sheets/p40.jpg', './sheets/p41.jpg', './sheets/p42.jpg', './sheets/p43.jpg', './sheets/p44.jpg', './sheets/p45.jpg', './sheets/p46.jpg', './sheets/p47.jpg'];
+const CACHE_NAME = 'challenger-2d20-v5';
+const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './sheets/p40.jpg', './sheets/p41.jpg', './sheets/p42.jpg', './sheets/p43.jpg', './sheets/p44.jpg', './sheets/p45.jpg', './sheets/p46.jpg', './sheets/p47.jpg', './summary-r58.pdf', './emblem-tos.png', './emblem-snw.png', './emblem-tng.png', './emblem-ds9.png', './emblem-voy.png', './Antonio-Regular.woff2', './Antonio-Bold.woff2', './Antonio-OFL.txt'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
 });
