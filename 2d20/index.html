@@ -1196,9 +1196,9 @@ body:not(.d20-authorized) #d20-login{display:flex}
         <button type="button" data-lcars="tng">TNG</button>
         <button type="button" data-lcars="ds9">DS9</button>
         <button type="button" data-lcars="voy">VOY</button>
-        <button type="button" data-lcars="nemesis">NEMESIS BLUE</button>
-        <button type="button" data-lcars="lowerdecks">LOWER DECKS</button>
-        <button type="button" data-lcars="picard">PICARD</button>
+        <button type="button" data-lcars="nemesis">BLUE</button>
+        <button type="button" data-lcars="lowerdecks">LOW</button>
+        <button type="button" data-lcars="picard">PIC</button>
       </div>
     </div>
     <button data-era="snw" aria-label="SNW 風">SNW</button>
@@ -1422,7 +1422,7 @@ function theme(){
  $('.eraPick > button').setAttribute('aria-pressed',s.era==='tng');
  $$('.lcarsOptions button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lcars===s.lcars));
   $('#eraEmblem').src='./emblem-'+(s.era==='tng'?(['tng','ds9','voy'].includes(s.lcars)?s.lcars:'tng'):s.era)+'.png';
-  $('#consoleName').textContent=s.era==='tng'?({tng:'LCARS 47',ds9:'LCARS · DS9',voy:'LCARS · VOY',nemesis:'LCARS · NEMESIS BLUE',lowerdecks:'LCARS · LOWER DECKS',picard:'LCARS · PICARD'})[s.lcars]:({tos:'BRIDGE CONTROL',snw:'FLIGHT SYSTEMS'})[s.era];
+  $('#consoleName').textContent=s.era==='tng'?({tng:'LCARS 47',ds9:'LCARS · DS9',voy:'LCARS · VOY',nemesis:'LCARS · BLUE',lowerdecks:'LCARS · LOW',picard:'LCARS · PIC'})[s.lcars]:({tos:'BRIDGE CONTROL',snw:'FLIGHT SYSTEMS'})[s.era];
 }
 function translate(){
  root.lang=s.lang;document.title='U.S.S. CHALLENGER  |  '+tr('スター・トレック：アドベンチャーズ 体験卓','Star Trek Adventures · Bridge');
