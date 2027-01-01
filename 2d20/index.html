@@ -18,12 +18,14 @@
 @font-face{font-family:Antonio;src:url("./Antonio-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--body:"Hiragino Sans","Yu Gothic Medium","Yu Gothic","Noto Sans CJK JP",sans-serif;--title:Display;--digits:Display;--bg:#040405;--ink:#f1f1f7;--soft:#abaaba;--line:#303039;--panel:#0c0d13;--pad:clamp(14px,2.05cqw,36px);--g:clamp(16px,1.6cqw,28px);--micro:.8125rem;--small:.9rem}
-[data-palette=classic]{--a:#ffba69;--a2:#ff9972;--b:#8fbcff;--c:#ba9beb;--r:#ff847e;--m:#80e8c5}
+/* Classic: butterscotch, barley, bluey, african-violet, red, almond-creme. */
+[data-palette=classic]{--a:#ea9c72;--a2:#edb378;--b:#8899ff;--c:#baa4e5;--r:#cf4f4f;--m:#fcc19f}
 [data-era=tos] [data-palette=classic],:root[data-era=tos][data-palette=classic]{--a:#ffd265;--a2:#ff9d48;--b:#7aceff;--c:#94eac5;--r:#ff6d59;--m:#88eeca}
 [data-era=snw] [data-palette=classic],:root[data-era=snw][data-palette=classic]{--a:#ffb258;--a2:#ff8843;--b:#79e7ff;--c:#96c8ed;--r:#ff8360;--m:#73f0db}
 /* LCARS series palettes use the existing TNG layout. */
 :root[data-era=tng][data-lcars=ds9][data-palette=classic]{--a:#e7a856;--a2:#d57d5d;--b:#d7b58a;--c:#af8ca5;--r:#ec766c;--m:#c9c287}
-:root[data-era=tng][data-lcars=voy][data-palette=classic]{--a:#95c9ef;--a2:#70a5d7;--b:#8ed8de;--c:#b2a8e0;--r:#e7a5a5;--m:#82ddbc}
+/* Voyager: command-gold, autumn-leaves, andorian-blue, frost, red-alert, green-apple. */
+:root[data-era=tng][data-lcars=voy][data-palette=classic]{--a:#ffbb33;--a2:#fb9004;--b:#55a7ff;--c:#99ccff;--r:#ff3300;--m:#94b300}
 :root[data-era=tng]{--title:Antonio,Display;--digits:Antonio,Display}
 [data-palette=blue]{--a:#85dcff;--a2:#6da2fd;--b:#89f0ea;--c:#a79dff;--r:#e89ed8;--m:#73ebc3}
 [data-palette=command]{--a:#ff7975;--a2:#ff946b;--b:#ffcd70;--c:#f3ab96;--r:#ff8392;--m:#a2e6d7}
@@ -1183,7 +1185,7 @@ body:not(.d20-authorized) #d20-login{display:flex}
   <div class="language" role="group" aria-label="Language"><button data-lang="en" lang="en">English</button><button data-lang="ja" lang="en">Japanese</button></div>
   <div class="eras" role="group" aria-label="コンソールの時代">
     <button data-era="tos" aria-label="TOS 風">TOS</button>
-    <div class="eraPick"><button type="button" data-act="lcarsMenu" aria-haspopup="true" aria-expanded="false" aria-controls="lcarsOptions" aria-pressed="true">TNG ▾</button>
+    <div class="eraPick"><button type="button" data-act="lcarsMenu" aria-haspopup="true" aria-expanded="false" aria-controls="lcarsOptions" aria-pressed="true">LCARS ▾</button>
       <div class="lcarsOptions" id="lcarsOptions" hidden>
         <button type="button" data-lcars="tng">TNG</button>
         <button type="button" data-lcars="ds9">DS9</button>
@@ -1752,7 +1754,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const {act,era,lcars,tab:t,id,value,lang}=b.dataset;
  if(act==='lcarsMenu'){const menu=$('#lcarsOptions');menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',!menu.hidden);return}
- if(lcars){s.era='tng';s.lcars=lcars;$('#lcarsOptions').hidden=true;$('.eraPick > button').setAttribute('aria-expanded','false');theme();save();return}
+ if(lcars){s.era='tng';s.lcars=lcars;s.palette='classic';$('#lcarsOptions').hidden=true;$('.eraPick > button').setAttribute('aria-expanded','false');theme();save();return}
  if(era){s.era=era;$('#lcarsOptions').hidden=true;$('.eraPick > button').setAttribute('aria-expanded','false');theme();save();return}
  if(lang){s.lang=lang;$('#notice').classList.remove('show');render();return}
  if(t){switchTab(t);window.scrollTo(0,0);return}
