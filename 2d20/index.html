@@ -1421,7 +1421,7 @@ function theme(){
  $$('.eras > button[data-era]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.era===s.era));
  $('.eraPick > button').setAttribute('aria-pressed',s.era==='tng');
  $$('.lcarsOptions button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lcars===s.lcars));
-  $('#eraEmblem').src='./emblem-'+(s.era==='tng'?(['tng','ds9','voy'].includes(s.lcars)?s.lcars:'tng'):s.era)+'.png';
+  $('#eraEmblem').src='./emblem-'+(s.era==='tng'?(s.lcars==='lowerdecks'?'low':(['tng','ds9','voy'].includes(s.lcars)?s.lcars:'tng')):s.era)+'.png';
   $('#consoleName').textContent=s.era==='tng'?({tng:'LCARS 47',ds9:'LCARS · DS9',voy:'LCARS · VOY',nemesis:'LCARS · BLUE',lowerdecks:'LCARS · LOW',picard:'LCARS · PIC'})[s.lcars]:({tos:'BRIDGE CONTROL',snw:'FLIGHT SYSTEMS'})[s.era];
 }
 function translate(){
