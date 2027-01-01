@@ -26,6 +26,9 @@
 :root[data-era=tng][data-lcars=ds9][data-palette=classic]{--a:#e7a856;--a2:#d57d5d;--b:#d7b58a;--c:#af8ca5;--r:#ec766c;--m:#c9c287}
 /* Voyager: command-gold, autumn-leaves, andorian-blue, frost, red-alert, green-apple. */
 :root[data-era=tng][data-lcars=voy][data-palette=classic]{--a:#ffbb33;--a2:#fb9004;--b:#55a7ff;--c:#99ccff;--r:#ff3300;--m:#94b300}
+:root[data-era=tng][data-lcars=nemesis][data-palette=classic]{--a:#6699ff;--a2:#88bbff;--b:#ff8833;--c:#ffcc99;--r:#da2537;--m:#99cc33}
+:root[data-era=tng][data-lcars=lowerdecks][data-palette=classic]{--a:#ff9911;--a2:#ffaa44;--b:#ffcc99;--c:#ffeecc;--r:#ff4400;--m:#ff7700}
+:root[data-era=tng][data-lcars=picard][data-palette=classic]{--a:#37a6d1;--a2:#41c4f7;--b:#9ea5ba;--c:#d2d5df;--r:#e7442a;--m:#ff977b}
 :root[data-era=tng]{--title:Antonio,Display;--digits:Antonio,Display}
 [data-palette=blue]{--a:#85dcff;--a2:#6da2fd;--b:#89f0ea;--c:#a79dff;--r:#e89ed8;--m:#73ebc3}
 [data-palette=command]{--a:#ff7975;--a2:#ff946b;--b:#ffcd70;--c:#f3ab96;--r:#ff8392;--m:#a2e6d7}
@@ -60,7 +63,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .mastRule i:last-of-type{background:var(--b);flex:.055;border-radius:0 12px 12px 0}
 .eras{gap:4px}
 .eraPick{position:relative;display:flex}
-.lcarsOptions{position:absolute;z-index:100;top:calc(100% + 5px);left:50%;transform:translateX(-50%);display:grid;gap:3px;padding:6px;border:1px solid var(--a);border-radius:12px;background:#15151e;box-shadow:0 12px 30px #000b}
+.lcarsOptions{position:absolute;z-index:100;top:calc(100% + 5px);left:50%;transform:translateX(-50%);display:grid;width:max-content;gap:3px;padding:6px;border:1px solid var(--a);border-radius:12px;background:#15151e;box-shadow:0 12px 30px #000b}
 .lcarsOptions[hidden]{display:none}
 .eras .lcarsOptions button{border-radius:7px;min-width:76px;padding:8px 12px;font-size:1rem}
 .eras .lcarsOptions [aria-pressed=true]{background:var(--a);color:#09090e}
@@ -1190,6 +1193,9 @@ body:not(.d20-authorized) #d20-login{display:flex}
         <button type="button" data-lcars="tng">TNG</button>
         <button type="button" data-lcars="ds9">DS9</button>
         <button type="button" data-lcars="voy">VOY</button>
+        <button type="button" data-lcars="nemesis">NEMESIS BLUE</button>
+        <button type="button" data-lcars="lowerdecks">LOWER DECKS</button>
+        <button type="button" data-lcars="picard">PICARD</button>
       </div>
     </div>
     <button data-era="snw" aria-label="SNW 風">SNW</button>
@@ -1389,7 +1395,7 @@ function defaults(){return {
 let s=defaults(),rolling=false,tab='task',noticeTimer,edition,custom='',customName='',pending=null,rt=null;
 try{const saved=JSON.parse(sessionStorage.getItem(key));if(saved?.stress?.length===8&&saved.logs?.length)s=saved}catch{}
 if(s.scene>1)s.scene=0;
-if(!['tng','ds9','voy'].includes(s.lcars))s.lcars='tng';
+ if(!['tng','ds9','voy','nemesis','lowerdecks','picard'].includes(s.lcars))s.lcars='tng';
 const tr=(ja,en)=>s.lang==='ja'?ja:en;
 const nameOf=i=>i?crew[i][s.lang]:tr('もぶ','Mobu');
 const prop=(c,k)=>c[k+tr('Ja','En')];
@@ -1412,8 +1418,8 @@ function theme(){
  $$('.eras > button[data-era]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.era===s.era));
  $('.eraPick > button').setAttribute('aria-pressed',s.era==='tng');
  $$('.lcarsOptions button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lcars===s.lcars));
- $('#eraEmblem').src='./emblem-'+(s.era==='tng'?s.lcars:s.era)+'.png';
- $('#consoleName').textContent=s.era==='tng'?({tng:'LCARS 47',ds9:'LCARS · DS9',voy:'LCARS · VOY'})[s.lcars]:({tos:'BRIDGE CONTROL',snw:'FLIGHT SYSTEMS'})[s.era];
+  $('#eraEmblem').src='./emblem-'+(s.era==='tng'?(['tng','ds9','voy'].includes(s.lcars)?s.lcars:'tng'):s.era)+'.png';
+  $('#consoleName').textContent=s.era==='tng'?({tng:'LCARS 47',ds9:'LCARS · DS9',voy:'LCARS · VOY',nemesis:'LCARS · NEMESIS BLUE',lowerdecks:'LCARS · LOWER DECKS',picard:'LCARS · PICARD'})[s.lcars]:({tos:'BRIDGE CONTROL',snw:'FLIGHT SYSTEMS'})[s.era];
 }
 function translate(){
  root.lang=s.lang;document.title='U.S.S. CHALLENGER  |  '+tr('スター・トレック：アドベンチャーズ 体験卓','Star Trek Adventures · Bridge');
