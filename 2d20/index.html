@@ -51,7 +51,11 @@ h1,h2,h3,p,dl,dd{margin:0}
 .mast{gap:clamp(12px,1.4cqw,28px);margin-bottom:var(--vhspace);height:clamp(44px,5.3vh,68px)}
 .brand{gap:12px;font:400 clamp(1.82rem,2.65cqw,2.85rem)/1 var(--title),sans-serif;letter-spacing:.025em;white-space:nowrap;color:var(--a)}
 .brand .icon{width:1.24em;height:1.24em}
-.brand .emblem{object-fit:contain;transform:scale(1.45)}
+.brand .emblem{object-fit:contain;transform:scale(1.66)}
+:root[data-era=tos] .brand .emblem,:root[data-era=tng][data-lcars=lowerdecks] .brand .emblem{transform:scale(1.05)}
+:root[data-era=snw] .brand .emblem{transform:scale(1.32)}
+:root[data-era=tng]:is([data-lcars=ds9],[data-lcars=voy]) .brand .emblem{transform:scale(1.8)}
+:root[data-era=tng][data-lcars=picard] .brand .emblem{transform:scale(.8)}
 .brand div{padding-top:.11em}
 .brand div span{color:var(--ink)}
 .identity{border-left:1px solid var(--line);line-height:1.05;padding-left:clamp(12px,1.4cqw,28px);flex-direction:column;align-items:flex-start;gap:3px}
@@ -314,7 +318,8 @@ dd{font:400 1.75rem var(--digits)}
 /* TOS • バックライト式キーと金属パネル */
 :root[data-era=tos]{--title:Instrument;--digits:Instrument;--bg:#181c22;--line:#454b55;--soft:#bcc3cd;--metal:repeating-linear-gradient(0deg,transparent 0 1px,#b2c7cf0c 2px,transparent 3px),linear-gradient(128deg,#4e5762,#282e37 50%,#505763);--bevel:inset 0 1px #ffffff50,inset 0 -2px 1px #0008,0 3px 5px #0006}
 [data-era=tos] .bridge{background:linear-gradient(180deg,#313844 0%,var(--bg) 45%);--g:clamp(14px,1.35cqw,24px)}
-[data-era=tos] .brand{font-size:clamp(1.65rem,2.4cqw,2.55rem);transform:skewX(-7deg)}
+[data-era=tos] .brand{font-size:clamp(1.65rem,2.4cqw,2.55rem)}
+[data-era=tos] .brand div{transform:skewX(-7deg)}
 [data-era=tos] .identity small{color:var(--ink)}
 [data-era=tos] .viewer,[data-era=tos] .pool,[data-era=tos] .panel{border-radius:9px;background:var(--metal);box-shadow:var(--bevel);border:1px solid #0b0e14}
 [data-era=tos] .viewer{padding:10px;grid-template-columns:var(--rail) 1fr;gap:0 10px;--rail:clamp(92px,8cqw,130px);height:clamp(254px,min(36vh,23.5cqw),410px)}
@@ -1421,7 +1426,8 @@ function theme(){
  $$('.eras > button[data-era]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.era===s.era));
  $('.eraPick > button').setAttribute('aria-pressed',s.era==='tng');
  $$('.lcarsOptions button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lcars===s.lcars));
-  $('#eraEmblem').src='./emblem-'+(s.era==='tng'?(s.lcars==='lowerdecks'?'low':s.lcars==='picard'?'pic':(['tng','ds9','voy'].includes(s.lcars)?s.lcars:'tng')):s.era)+'.png';
+  const emblemName=s.era==='tng'?({ds9:'ds9',voy:'ds9',lowerdecks:'low',picard:'pic'})[s.lcars]||'tng':s.era;
+  $('#eraEmblem').src='./emblem-'+emblemName+'.png';
   $('#consoleName').textContent=s.era==='tng'?({tng:'LCARS 47',ds9:'LCARS · DS9',voy:'LCARS · VOY',nemesis:'LCARS · BLUE',lowerdecks:'LCARS · LOW',picard:'LCARS · PIC'})[s.lcars]:({tos:'BRIDGE CONTROL',snw:'FLIGHT SYSTEMS'})[s.era];
 }
 function translate(){
