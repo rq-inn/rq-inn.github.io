@@ -18,6 +18,7 @@
 @font-face{font-family:Antonio;src:url("./Antonio-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--body:"Hiragino Sans","Yu Gothic Medium","Yu Gothic","Noto Sans CJK JP",sans-serif;--title:Display;--digits:Display;--bg:#040405;--ink:#f1f1f7;--soft:#abaaba;--line:#303039;--panel:#0c0d13;--pad:clamp(14px,2.05cqw,36px);--g:clamp(16px,1.6cqw,28px);--micro:.8125rem;--small:.9rem}
+:root[lang=ja]{--body:"Meiryo UI","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Noto Sans CJK JP",sans-serif}
 /* Classic: butterscotch, barley, bluey, african-violet, red, almond-creme. */
 [data-palette=classic]{--a:#ea9c72;--a2:#edb378;--b:#8899ff;--c:#baa4e5;--r:#cf4f4f;--m:#fcc19f}
 [data-era=tos] [data-palette=classic],:root[data-era=tos][data-palette=classic]{--a:#ffd265;--a2:#ff9d48;--b:#7aceff;--c:#94eac5;--r:#ff6d59;--m:#88eeca}
@@ -1162,6 +1163,7 @@ body:not(.d20-authorized) #d20-login{display:flex}
 #d20-login input{width:100%;box-sizing:border-box;border:1px solid #87939a;border-radius:6px;background:#071017;color:white;padding:13px;font:inherit}
 #d20-login input:focus{outline:2px solid #ffbd75;outline-offset:2px}
 #d20-login button{width:100%;margin-top:18px;border:0;border-radius:6px;padding:13px;background:#ffbd75;color:#101820;font:700 1rem system-ui,sans-serif;cursor:pointer}
+:root[lang=ja] #d20-login,:root[lang=ja] #d20-login button{font-family:var(--body)}
 #d20-login .d20-error{min-height:1.5em;color:#ff9c9c;margin:12px 0 0}
 
 </style>
